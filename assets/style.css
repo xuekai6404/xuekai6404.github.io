@@ -1,234 +1,164 @@
-/* Reset and Base Styles */
+:root {
+    color-scheme: light;
+    --background: #efefef;
+    --card: #fff;
+    --text: #111;
+    --muted: #555;
+    --accent: #6c58c4;
+    --radius: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
-:root {
-    --primary-color: #4A90E2;
-    --secondary-color: #50C878;
-    --text-color: #333;
-    --text-light: #666;
-    --bg-color: #ffffff;
-    --bg-light: #f8f9fa;
-    --border-color: #e0e0e0;
-}
-
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-    line-height: 1.6;
-    color: var(--text-color);
-    background-color: var(--bg-color);
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
 }
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+.page-width {
+    width: min(100% - 40px, 960px);
+    margin-inline: auto;
 }
 
-/* Header */
-header {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-    color: white;
-    padding: 3rem 0;
-    text-align: center;
-}
-
-.logo {
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-}
-
-.tagline {
-    font-size: 1.2rem;
-    opacity: 0.9;
-}
-
-/* Hero Section */
-.hero {
-    padding: 4rem 0;
-    text-align: center;
-    background-color: var(--bg-light);
-}
-
-.hero h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: var(--text-color);
-}
-
-.hero-description {
-    font-size: 1.2rem;
-    color: var(--text-light);
-    max-width: 600px;
-    margin: 0 auto 2rem;
-}
-
-.download-buttons {
+.site-header {
+    min-height: 72px;
     display: flex;
-    gap: 1rem;
-    justify-content: center;
     flex-wrap: wrap;
-}
-
-.btn {
-    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 2rem;
-    font-size: 1.1rem;
-    font-weight: 600;
+    justify-content: space-between;
+    gap: 12px 24px;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 24px;
+}
+
+.site-header a {
+    color: inherit;
     text-decoration: none;
-    border-radius: 8px;
-    transition: transform 0.2s, box-shadow 0.2s;
-    color: white;
 }
 
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+.site-header a:hover {
+    text-decoration: underline;
 }
 
-.btn-ios {
-    background-color: #000;
+.brand {
+    font-size: 1.25rem;
+    font-weight: 600;
 }
 
-.btn-android {
-    background-color: #3DDC84;
+.hero,
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
 }
 
-.btn-icon {
-    font-size: 1.5rem;
+.hero {
+    padding: clamp(28px, 7vw, 72px);
 }
 
-/* Features Section */
-.features {
-    padding: 4rem 0;
+.app-icon {
+    display: block;
+    border-radius: 20%;
 }
 
-.features h2 {
-    text-align: center;
-    font-size: 2.5rem;
-    margin-bottom: 3rem;
-    color: var(--text-color);
+h1, h2, h3, p {
+    margin: 0;
 }
 
-.features-grid {
+h1 {
+    margin-top: 24px;
+    font-size: clamp(2.75rem, 8vw, 5.25rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+h1 span {
+    display: block;
+    margin-top: 12px;
+    color: var(--accent);
+    font-size: clamp(1.25rem, 3vw, 1.875rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: normal;
+}
+
+p, footer {
+    color: var(--muted);
+}
+
+.hero p {
+    max-width: 47ch;
+    margin-top: 20px;
+    font-size: 1.125rem;
+}
+
+main > section + section {
+    margin-top: 40px;
+}
+
+h2 {
+    margin-bottom: 12px;
+    font-size: 1.375rem;
+    font-weight: 500;
+}
+
+h3 {
+    margin-bottom: 6px;
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+.feature-grid,
+.support-card {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    gap: 12px;
 }
 
-.feature-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    transition: transform 0.2s, box-shadow 0.2s;
+.feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.feature-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+.card {
+    padding: 24px;
 }
 
-.feature-icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
+.support-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
 }
 
-.feature-card h3 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: var(--text-color);
-}
-
-.feature-card p {
-    color: var(--text-light);
-    line-height: 1.6;
-    margin-bottom: 1rem;
-}
-
-.feature-card .download-buttons {
-    margin-top: 1.5rem;
-}
-
-.feature-card .btn {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.95rem;
-    flex: 1;
-    min-width: 120px;
-}
-
-/* Premium Section */
-.premium {
-    padding: 4rem 0;
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-    color: white;
-    text-align: center;
-}
-
-.premium h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-}
-
-.premium > .container > p {
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-    opacity: 0.9;
-}
-
-.premium-features {
-    list-style: none;
+.email {
     display: inline-block;
-    text-align: left;
-    font-size: 1.1rem;
+    margin-top: 8px;
+    color: var(--accent);
+    overflow-wrap: anywhere;
 }
 
-.premium-features li {
-    padding: 0.5rem 0;
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
 }
 
-/* Footer */
 footer {
-    background-color: var(--text-color);
-    color: white;
-    padding: 2rem 0;
-    text-align: center;
+    padding-block: 32px;
+    font-size: 0.875rem;
 }
 
-footer p {
-    margin: 0.5rem 0;
-    opacity: 0.8;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .logo {
-        font-size: 2rem;
-    }
-
-    .hero h2,
-    .features h2,
-    .premium h2 {
-        font-size: 2rem;
-    }
-
-    .hero-description {
-        font-size: 1rem;
-    }
-
-    .features-grid {
+@media (max-width: 640px) {
+    .feature-grid,
+    .support-card {
         grid-template-columns: 1fr;
     }
 
-    .btn {
-        width: 100%;
-        justify-content: center;
+    .card {
+        padding: 20px;
     }
 }
